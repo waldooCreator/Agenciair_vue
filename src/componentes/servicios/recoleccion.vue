@@ -296,9 +296,9 @@
     const mainImage = ref(IMAGE_URL)
 
     // Datos de contacto (ajusta a tus reales)
-    const telefonoTexto = '+57 300 123 4567'
-    const telefonoLink = '+573001234567'
-    const whatsappNumber = '573001234567' // sin +
+    const telefonoTexto = 'Llamar ahora'
+    const telefonoLink = '+573176535394' // sin espacios ni símbolos
+    const whatsappNumber = '573176535394' // sin +
 
     const whatsappHref = computed(() => {
         const msg = encodeURIComponent('Hola, quiero información sobre el servicio de recolección en fábrica.')

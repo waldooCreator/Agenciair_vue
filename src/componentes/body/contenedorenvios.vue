@@ -8,10 +8,13 @@
     <!-- MÓVIL: -->
     <div class="md:hidden space-y-2 flex flex-col items-center relative">
       <div class="w-full max-w-[380px] transition-all duration-300 relative z-10">
+        
         <RastreoComponent
+        
           @abrio="manejarRastreoAbierto"
           @cerro="manejarRastreoCerrado"
           :expandido="rastreoExpandido"
+          
         />
       </div>
       <div class="w-full max-w-[380px] transition-all duration-300 relative z-0">

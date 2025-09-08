@@ -7,9 +7,10 @@
     <!-- Barra compacta (toggle) -->
     <div
       class="flex items-center justify-between bg-white rounded-full shadow-md px-4 py-3 cursor-pointer hover:shadow-lg transition-shadow"
-      @click="toggleExpanded"
-    >
-      <span class="text-sm text-gray-700 font-medium text-[15px] sm:text-base md:text-[17px] lg:text-[18px]">Cotizar envío</span>
+      @click="toggleExpanded">
+      <span class="text-sm text-gray-700 font-medium text-[15px] sm:text-base md:text-[17px] lg:text-[18px]">
+        Cotizar envío
+      </span>
       <svg
         class="w-4 h-4 text-[rgb(235,102,55)] transform transition-transform duration-200 flex-shrink-0 ml-2"
         :class="{ 'rotate-180': isExpanded }"
@@ -32,47 +33,49 @@
     >
       <div class="bg-white rounded-lg shadow-xl p-4 border-t-2 border-[rgb(235,102,55)]">
         <div class="space-y-3">
+          <!-- Ciudad de origen -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2 text-[15px] sm:text-base md:text-[17px] lg:text-[18px]">Ciudad de origen:</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Ciudad de origen:</label>
             <input
               type="text" v-model="origen" placeholder="Ej: Bogotá, Colombia"
-              class="w-full bg-gray-50 text-gray-700 text-sm px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent text-[15px] sm:text-base md:text-[17px] lg:text-[18px] placeholder:text-[15px] sm:placeholder:text-base md:placeholder:text-[17px] lg:placeholder:text-[18px]"
+              class="w-full bg-gray-50 text-gray-700 text-sm px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent"
             />
           </div>
 
+          <!-- Ciudad de destino -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2 text-[15px] sm:text-base md:text-[17px] lg:text-[18px]">Ciudad de destino:</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Ciudad de destino:</label>
             <input
               type="text" v-model="destino" placeholder="Ej: Los Angeles, USA"
-              class="w-full bg-gray-50 text-gray-700 text-sm px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent text-[15px] sm:text-base md:text-[17px] lg:text-[18px] placeholder:text-[15px] sm:placeholder:text-base md:placeholder:text-[17px] lg:placeholder:text-[18px]"
+              class="w-full bg-gray-50 text-gray-700 text-sm px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent"
             />
           </div>
 
+          <!-- Dimensiones -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2 text-[15px] sm:text-base md:text-[17px] lg:text-[18px]">Dimensiones del paquete:</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Dimensiones del paquete:</label>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div>
-                <input type="number" v-model="peso" placeholder="Peso (kg)" min="0.1" step="0.1"
-                  class="w-full bg-gray-50 text-gray-700 text-xs px-2 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent text-[15px] sm:text-base md:text-[17px] lg:text-[18px] placeholder:text-[15px] sm:placeholder:text-base md:placeholder:text-[17px] lg:placeholder:text-[18px]" />
-              </div>
-              <div>
-                <input type="number" v-model="altura" placeholder="Alto (cm)" min="1" step="0.1"
-                  class="w-full bg-gray-50 text-gray-700 text-xs px-2 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent text-[15px] sm:text-base md:text-[17px] lg:text-[18px] placeholder:text-[15px] sm:placeholder:text-base md:placeholder:text-[17px] lg:placeholder:text-[18px]" />
-              </div>
-              <div>
-                <input type="number" v-model="ancho" placeholder="Ancho (cm)" min="1" step="0.1"
-                  class="w-full bg-gray-50 text-gray-700 text-xs px-2 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent text-[15px] sm:text-base md:text-[17px] lg:text-[18px] placeholder:text-[15px] sm:placeholder:text-base md:placeholder:text-[17px] lg:placeholder:text-[18px]" />
-              </div>
-              <div>
-                <input type="number" v-model="largo" placeholder="Largo (cm)" min="1" step="0.1"
-                  class="w-full bg-gray-50 text-gray-700 text-xs px-2 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent text-[15px] sm:text-base md:text-[17px] lg:text-[18px] placeholder:text-[15px] sm:placeholder:text-base md:placeholder:text-[17px] lg:placeholder:text-[18px]" />
-              </div>
+              <input type="number" v-model="peso" placeholder="Peso (kg)" min="0.1" step="0.1"
+                class="w-full bg-gray-50 text-gray-700 text-xs px-2 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent" />
+              <input type="number" v-model="altura" placeholder="Alto (cm)" min="1" step="0.1"
+                class="w-full bg-gray-50 text-gray-700 text-xs px-2 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent" />
+              <input type="number" v-model="ancho" placeholder="Ancho (cm)" min="1" step="0.1"
+                class="w-full bg-gray-50 text-gray-700 text-xs px-2 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent" />
+              <input type="number" v-model="largo" placeholder="Largo (cm)" min="1" step="0.1"
+                class="w-full bg-gray-50 text-gray-700 text-xs px-2 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[rgb(235,102,55)] focus:border-transparent" />
             </div>
           </div>
         </div>
+
+        <!-- Mensaje de error -->
+        <span v-if="errorCotizar" class="block text-xs text-red-600 pt-1">
+          {{ errorCotizar }}
+        </span>
+
+        <!-- Botón -->
         <button
           @click="cotizar"
-          class="w-full mt-4 bg-[rgb(235,102,55)] hover:bg-[rgba(235,102,55,0.9)] text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 text-[15px] sm:text-base md:text-[17px] lg:text-[18px]"
+          class="w-full mt-4 bg-[rgb(235,102,55)] hover:bg-[rgba(235,102,55,0.9)] text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200"
         >
           Cotizar Envío
         </button>
@@ -96,6 +99,7 @@ const peso = ref('')
 const altura = ref('')
 const ancho = ref('')
 const largo = ref('')
+const errorCotizar = ref('')
 const isDesktop = ref(false)
 
 const updateViewport = () => { isDesktop.value = window.innerWidth >= 768 }
@@ -126,18 +130,12 @@ const onClickOutside = (e) => {
 
 const cotizar = () => {
   if (origen.value.trim() && destino.value.trim() && peso.value && altura.value && ancho.value && largo.value) {
-    const payload = {
-      origen: origen.value,
-      destino: destino.value,
-      peso: peso.value,
-      altura: altura.value,
-      ancho: ancho.value,
-      largo: largo.value
-    }
+    errorCotizar.value = ''
+    const payload = { origen: origen.value, destino: destino.value, peso: peso.value, altura: altura.value, ancho: ancho.value, largo: largo.value }
     sessionStorage.setItem('cotizacion', JSON.stringify(payload))
     router.push({ name: 'CotizarInfo', query: payload })
   } else {
-    alert('Por favor completa todos los campos')
+    errorCotizar.value = '⚠️ Por favor completa todos los campos antes de continuar'
   }
 }
 </script>

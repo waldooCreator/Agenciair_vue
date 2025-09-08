@@ -558,9 +558,7 @@
         margin: 0;
     }
 
-    input[type="number"] {
-        -moz-appearance: textfield;
-    }
+    
 
     select {
         background-image: none;
